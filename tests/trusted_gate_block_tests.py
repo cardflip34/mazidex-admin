@@ -61,9 +61,15 @@ check("expected==row auction (string vs int spelling) -> eligible",
       "95 vs '95' must not false-block")
 
 # --- blocks ----------------------------------------------------------------
-for at in ("bundle", "pack", "nuke", "break", "lot", "mystery"):
+for at in ("bundle", "pack", "break", "lot", "mystery"):
     check(f"auction_type={at} -> blocked",
           any(r.startswith("gate_non_single_auction_type") for r in g(row(raw={"auction_type": at}))),
+          f"got {g(row(raw={'auction_type': at}))}")
+
+# Andy 2026-12-22: a NUKE title/type is not a non-single, so it must not block.
+for at in ("nuke", "NUKE"):
+    check(f"auction_type={at} -> NOT blocked as non-single",
+          not any(r.startswith("gate_non_single_auction_type") for r in g(row(raw={"auction_type": at}))),
           f"got {g(row(raw={'auction_type': at}))}")
 
 check("card_count=2 -> blocked",

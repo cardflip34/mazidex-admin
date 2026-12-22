@@ -250,8 +250,11 @@ def _pending_trusted_gate_reasons(row: dict[str, Any]) -> list[str]:
     return reasons
 
 
+# "nuke" is NOT here (Andy 2026-12-22: "Nukes don't mean they are not singles"). A NUKE show
+# sells single cards one at a time; card_count >= 2 and the other types still block.
+# Mirrors whatnot-sniper-m4 mazi_db/scripts/trusted_gate.py NON_SINGLE_TYPES.
 _TRUSTED_GATE_NON_SINGLE_TYPES = {
-    "bundle", "pack", "nuke", "break", "supplies", "giveaway",
+    "bundle", "pack", "break", "supplies", "giveaway",
     "multi-card", "multi_card", "lot", "mystery",
 }
 
